@@ -27,6 +27,17 @@ class Hapx < Formula
 
   def install
     bin.install "hapx"
+    generate_completions_from_executable(bin/"hapx", "shellenv", shells: [:bash, :zsh, :fish])
+  end
+
+  def caveats
+    <<~EOS
+      Check the selected DevEco toolchain with `hapx toolchain current`.
+      Register an installation if needed, for example on macOS:
+        hapx toolchain link "/Applications/DevEco-Studio.app"
+      Set a preferred toolchain with `hapx toolchain default <NAME>`.
+      Enable the optional agent skill with `hapx agent skill install`.
+    EOS
   end
 
   test do
